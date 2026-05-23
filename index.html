@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. JAIDEE — แผนการตลาด 12 สัปดาห์ (งบ 50,000 บาท)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --tt:#FF0050; /* TikTok */
+    --fb:#1877F2; /* Facebook */
+    --ig:#E4405F; /* Instagram */
+    --sh:#EE4D2D; /* Shopee */
+    --setup:#7C3AED;
+    --content:#10B981;
+    --bg:#F8FAFC;
+    --card:#FFFFFF;
+    --text:#0F172A;
+    --muted:#64748B;
+    --border:#E2E8F0;
+    --gold:#F59E0B;
+  }
+  body{
+    font-family:'Noto Sans Thai',system-ui,-apple-system,sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:24px}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:linear-gradient(135deg,#0F172A 0%,#1E293B 50%,#0F766E 100%);
+    color:white;border-radius:24px;padding:48px 40px;margin-bottom:32px;
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;
+    background:radial-gradient(circle,rgba(245,158,11,0.3) 0%,transparent 70%);
+    border-radius:50%;
+  }
+  .hero h1{font-size:42px;font-weight:800;margin-bottom:12px;position:relative;z-index:1}
+  .hero .sub{font-size:18px;opacity:0.85;margin-bottom:32px;position:relative;z-index:1}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1}
+  .stat{background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);
+    padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.15)}
+  .stat .label{font-size:13px;opacity:0.75;margin-bottom:6px}
+  .stat .value{font-size:24px;font-weight:700;color:#FCD34D}
+
+  /* ===== NAV ===== */
+  .nav{
+    background:white;border-radius:16px;padding:8px;margin-bottom:24px;
+    display:flex;gap:4px;flex-wrap:wrap;box-shadow:0 1px 3px rgba(0,0,0,0.04);
+    position:sticky;top:16px;z-index:50;
+  }
+  .nav button{
+    flex:1;min-width:140px;background:transparent;border:none;padding:12px 16px;
+    border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;
+    cursor:pointer;color:var(--muted);transition:all 0.2s;
+  }
+  .nav button:hover{background:var(--bg);color:var(--text)}
+  .nav button.active{background:var(--text);color:white}
+
+  /* ===== CARDS ===== */
+  .card{
+    background:var(--card);border-radius:20px;padding:32px;margin-bottom:24px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.04);border:1px solid var(--border);
+  }
+  .card h2{font-size:24px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .card .lead{color:var(--muted);margin-bottom:24px}
+  .badge{font-size:12px;padding:4px 10px;border-radius:999px;font-weight:600}
+  .badge.tt{background:#FFE4ED;color:var(--tt)}
+  .badge.fb{background:#E3F2FD;color:var(--fb)}
+  .badge.ig{background:#FCE7EF;color:var(--ig)}
+  .badge.sh{background:#FFEDE5;color:var(--sh)}
+  .badge.setup{background:#EDE4FF;color:var(--setup)}
+  .badge.content{background:#D1FAE5;color:var(--content)}
+
+  /* ===== GANTT ===== */
+  .gantt-wrap{overflow-x:auto;padding-bottom:12px}
+  .gantt{display:grid;grid-template-columns:240px repeat(12,1fr);gap:6px;min-width:1100px}
+  .gantt .head{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding:8px 4px;
+    background:var(--bg);border-radius:8px}
+  .gantt .head.label{text-align:left;background:transparent}
+  .gantt .row-label{
+    font-size:13px;font-weight:600;padding:10px 12px;display:flex;align-items:center;gap:8px;
+    background:var(--bg);border-radius:8px;
+  }
+  .gantt .cell{
+    height:40px;background:#F1F5F9;border-radius:8px;position:relative;
+    transition:transform 0.15s;cursor:pointer;
+  }
+  .gantt .bar{
+    position:absolute;top:6px;bottom:6px;left:2px;right:2px;border-radius:6px;
+    display:flex;align-items:center;justify-content:center;font-size:11px;color:white;
+    font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    box-shadow:0 1px 2px rgba(0,0,0,0.1);
+  }
+  .bar.tt{background:linear-gradient(135deg,#FF0050,#FF4081)}
+  .bar.fb{background:linear-gradient(135deg,#1877F2,#42A5F5)}
+  .bar.ig{background:linear-gradient(135deg,#E4405F,#F06292)}
+  .bar.sh{background:linear-gradient(135deg,#EE4D2D,#FF7043)}
+  .bar.setup{background:linear-gradient(135deg,#7C3AED,#A78BFA)}
+  .bar.content{background:linear-gradient(135deg,#10B981,#34D399)}
+  .bar.event{background:linear-gradient(135deg,#F59E0B,#FBBF24)}
+  .cell:hover .bar{transform:scale(1.03)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;padding:16px;background:var(--bg);border-radius:12px}
+  .legend-item{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+  .legend-dot{width:14px;height:14px;border-radius:4px}
+
+  /* ===== BUDGET ===== */
+  .budget-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .budget-bar{display:flex;height:48px;border-radius:12px;overflow:hidden;margin-bottom:20px}
+  .budget-seg{display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px;transition:flex 0.3s}
+  .budget-table{width:100%;border-collapse:collapse}
+  .budget-table th,.budget-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:14px}
+  .budget-table th{background:var(--bg);font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+  .budget-table td.num{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  .budget-table tr.total td{background:#FEF3C7;font-weight:700;border-top:2px solid var(--gold)}
+
+  /* ===== PLATFORMS ===== */
+  .platforms{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .platform-card{padding:24px;border-radius:16px;border:2px solid var(--border);transition:all 0.2s}
+  .platform-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+  .platform-card.tt{border-color:var(--tt)}
+  .platform-card.fb{border-color:var(--fb)}
+  .platform-card.ig{border-color:var(--ig)}
+  .platform-card.sh{border-color:var(--sh)}
+  .platform-card h3{font-size:20px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .platform-card .role{font-size:13px;color:var(--muted);margin-bottom:16px;padding:8px 12px;background:var(--bg);border-radius:8px}
+  .platform-card ul{list-style:none}
+  .platform-card li{padding:8px 0;border-bottom:1px dashed var(--border);font-size:14px;display:flex;align-items:start;gap:8px}
+  .platform-card li:last-child{border-bottom:none}
+  .platform-card li::before{content:"●";font-size:8px;margin-top:8px;flex-shrink:0}
+  .platform-card.tt li::before{color:var(--tt)}
+  .platform-card.fb li::before{color:var(--fb)}
+  .platform-card.ig li::before{color:var(--ig)}
+  .platform-card.sh li::before{color:var(--sh)}
+
+  /* ===== WEEKS ===== */
+  .week-card{border-left:5px solid;background:var(--card);border-radius:0 16px 16px 0;
+    padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+  .week-card.p1{border-color:var(--setup)}
+  .week-card.p2{border-color:var(--tt)}
+  .week-card.p3{border-color:var(--gold)}
+  .week-card .week-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .week-card h3{font-size:18px;font-weight:700}
+  .week-card .goal{font-size:13px;color:var(--muted);background:var(--bg);padding:6px 12px;border-radius:8px}
+  .week-tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .week-task{font-size:13px;padding:10px 12px;background:var(--bg);border-radius:8px;display:flex;align-items:start;gap:8px}
+  .week-task .tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0;margin-top:2px}
+
+  /* ===== KPI ===== */
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .kpi-card{background:linear-gradient(135deg,#1E293B,#334155);color:white;border-radius:16px;padding:24px}
+  .kpi-card .label{font-size:13px;opacity:0.7;margin-bottom:8px}
+  .kpi-card .num{font-size:28px;font-weight:800;color:#FCD34D;margin-bottom:4px}
+  .kpi-card .note{font-size:12px;opacity:0.75}
+
+  /* ===== DAILY ===== */
+  .daily-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .day-block{background:var(--bg);border-radius:12px;padding:16px}
+  .day-block h4{font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text)}
+  .day-block .time{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+  .day-block ul{list-style:none;font-size:13px}
+  .day-block li{padding:4px 0;display:flex;gap:6px}
+  .day-block li::before{content:"→";color:var(--muted);font-weight:bold}
+
+  /* ===== SECTIONS ===== */
+  section{scroll-margin-top:90px}
+  .hidden{display:none}
+
+  /* ===== TOOLTIP ===== */
+  .tooltip{
+    position:fixed;background:var(--text);color:white;padding:12px 16px;border-radius:10px;
+    font-size:13px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,0.2);
+    pointer-events:none;opacity:0;transition:opacity 0.15s;z-index:1000;line-height:1.5;
+  }
+  .tooltip.show{opacity:1}
+  .tooltip strong{color:#FCD34D;display:block;margin-bottom:4px}
+
+  /* ===== FOOTER ===== */
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:32px 0}
+
+  @media (max-width:768px){
+    .hero{padding:32px 24px}
+    .hero h1{font-size:28px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .budget-grid,.platforms,.kpi-grid,.daily-grid{grid-template-columns:1fr}
+    .week-tasks{grid-template-columns:1fr}
+    .card{padding:24px 20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Dr. JAIDEE — แผนการตลาด 12 สัปดาห์</h1>
+    <p class="sub">ปรับใหม่จากแผน v2 Final • ขายเฉพาะแปรงเดี่ยว 119 บาท • เริ่มต้นจาก Zero Followers • งบ 50,000 บาท</p>
+    <div class="stats">
+      <div class="stat"><div class="label">งบประมาณรวม</div><div class="value">50,000 ฿</div></div>
+      <div class="stat"><div class="label">ระยะเวลา</div><div class="value">12 สัปดาห์</div></div>
+      <div class="stat"><div class="label">เป้าหมายขาย</div><div class="value">2,000 ชิ้น</div></div>
+      <div class="stat"><div class="label">รายได้คาดการณ์</div><div class="value">238,000 ฿</div></div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="active" data-tab="overview">ภาพรวม</button>
+    <button data-tab="gantt">Gantt Chart</button>
+    <button data-tab="weeks">รายสัปดาห์</button>
+    <button data-tab="platforms">แพลตฟอร์ม</button>
+    <button data-tab="budget">งบประมาณ</button>
+    <button data-tab="daily">งานประจำวัน</button>
+    <button data-tab="kpi">KPI</button>
+  </nav>
+
+  <!-- ====== OVERVIEW ====== -->
+  <section id="overview">
+    <div class="card">
+      <h2>💡 สรุปแนวคิดแผน 12 สัปดาห์</h2>
+      <p class="lead">เราจะเริ่มจาก "ศูนย์" บน Social Media ทุกช่อง โดยให้ <strong>Shopee เป็นตะกร้าปลายทางเดียว</strong> (ลดความซับซ้อนของการขาย) และใช้ TikTok เป็นช่องทางสร้างยอดหลัก ผ่าน 3 กลไก:</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px">
+        <div style="background:linear-gradient(135deg,#FFE4ED,#FFF);padding:20px;border-radius:14px;border-left:4px solid var(--tt)">
+          <div style="font-size:32px;margin-bottom:8px">🎯</div>
+          <h3 style="font-size:16px;margin-bottom:6px">1. Affiliate ฟรี</h3>
+          <p style="font-size:13px;color:var(--muted)">เปิด TikTok Affiliate Program ให้ Influencer และร้านสร้าง Code เอง — แบรนด์จ่ายเฉพาะเมื่อมียอดขาย (Pay-per-Performance)</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#FFF3E0,#FFF);padding:20px;border-radius:14px;border-left:4px solid var(--gold)">
+          <div style="font-size:32px;margin-bottom:8px">📺</div>
+          <h3 style="font-size:16px;margin-bottom:6px">2. TikTok LIVE</h3>
+          <p style="font-size:13px;color:var(--muted)">Live ปักตะกร้า 2-3 ครั้ง/สัปดาห์ ครั้งละ 60-90 นาที — ต้นทุน 0 บาท แต่ Conversion 5-15% สูงสุดในทุกช่อง</p>
+        </div>
+        <div style="background:linear-gradient(135deg,#E3F2FD,#FFF);padding:20px;border-radius:14px;border-left:4px solid var(--fb)">
+          <div style="font-size:32px;margin-bottom:8px">📱</div>
+          <h3 style="font-size:16px;margin-bottom:6px">3. Paid Ads ปักตะกร้า</h3>
+          <p style="font-size:13px;color:var(--muted)">TikTok + Facebook + IG Reels ยิงโฆษณาลิงก์ตะกร้า Shopee ตรง — ลูกค้ากดครั้งเดียวถึงหน้าจ่ายเงิน</p>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;padding:20px;background:#FEF3C7;border-radius:12px;border-left:4px solid var(--gold)">
+        <strong>🔑 หัวใจของแผนนี้:</strong> เน้น "Low Effort, High Quantity" — โพสต์วิดีโอ TikTok เยอะๆ ไม่ต้องสวย เพราะอัลกอริทึม TikTok ให้โอกาสคลิปไหนก็ติด FYP ได้ ไม่ต้องลงทุนผลิตเยอะ และ <strong>"ใช้แต้มต่อ Affiliate ฟรี"</strong> — ทั้งให้ Influencer สร้าง Code และเราเองสร้าง Code ของเราเองด้วย (เทคนิคได้ยอดขายโดยไม่เสียค่าโฆษณา)
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== GANTT ====== -->
+  <section id="gantt" class="hidden">
+    <div class="card">
+      <h2>📊 Gantt Chart — แผนงาน 12 สัปดาห์</h2>
+      <p class="lead">เลื่อนเมาส์ผ่านแถบสีเพื่อดูรายละเอียดของแต่ละงาน</p>
+
+      <div class="gantt-wrap">
+        <div class="gantt" id="gantt-grid">
+          <!-- Headers -->
+          <div class="head label">งาน / กิจกรรม</div>
+          <!-- Week headers + cells generated by JS -->
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--setup)"></span>ตั้งค่าระบบ</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--content)"></span>ผลิต Content</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--tt)"></span>TikTok</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--fb)"></span>Facebook</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--ig)"></span>Instagram</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--sh)"></span>Shopee</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span>Event ใหญ่</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== WEEKS ====== -->
+  <section id="weeks" class="hidden">
+    <div class="card">
+      <h2>📅 แผนรายสัปดาห์ (12 สัปดาห์)</h2>
+      <p class="lead">แบ่งเป็น 3 Phase หลัก: วางรากฐาน → สร้างแรงส่ง → ขยายผลและปิดสต็อก</p>
+
+      <h3 style="font-size:20px;font-weight:700;margin:24px 0 12px;color:var(--setup)">🟣 PHASE 1: วางรากฐาน (สัปดาห์ 1-4)</h3>
+
+      <div class="week-card p1">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 1 — เปิดบ้านทุก Platform</h3>
+          <span class="goal">เป้า: ทุก Account เปิดใช้งานครบ พร้อมโพสต์แรก</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge setup">ตั้งค่า</span><div><strong>เปิด TikTok Official Account</strong> — ใส่โลโก้ ลิงก์ตะกร้า Shopee ในไบโอ ตั้ง Username เดียวกันทุกช่อง</div></div>
+          <div class="week-task"><span class="tag badge setup">ตั้งค่า</span><div><strong>เปิด Facebook Page Official</strong> — ใส่ Cover, About, ปุ่ม "Shop Now" → Shopee</div></div>
+          <div class="week-task"><span class="tag badge setup">ตั้งค่า</span><div><strong>เปิด Instagram Business Account</strong> — ลิงก์ Shopee ใน Bio + Highlight</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>เปิดร้าน Shopee Official + อัพ Listing</strong> — รูป 8 รูป + วิดีโอสาธิต + รายละเอียดครบ</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>เปิด Shopee Affiliate Program</strong> — ตั้งคอมมิชชั่น 15% ให้ Influencer สมัครได้ฟรี</div></div>
+          <div class="week-task"><span class="tag badge content">Content</span><div><strong>ถ่ายวิดีโอ 10-15 คลิป Low Effort</strong> — เน้น ASMR แปรงฟัน, ทดสอบนุ่ม, Macro Shot ขน PBT</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p1">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 2 — Soft Launch + เริ่มลงคลิป</h3>
+          <span class="goal">เป้า: 15 คลิป TikTok โพสต์แล้ว / Follower 100+ คน</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>โพสต์ 2-3 คลิป/วัน</strong> ลงทุนเวลามากกว่าเงิน (Low Effort, High Quantity)</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>สร้าง Affiliate Code ของแบรนด์เอง</strong> ลงท้ายทุกคลิป — ได้คอมมิชชั่นย้อนกลับเป็นรายได้</div></div>
+          <div class="week-task"><span class="tag badge fb">Facebook</span><div><strong>โพสต์ 1 รูป/วัน + 2 Reels/สัปดาห์</strong> ทุกโพสต์ปักลิงก์ตะกร้า Shopee</div></div>
+          <div class="week-task"><span class="tag badge ig">Instagram</span><div><strong>โพสต์ 3 รูป + 2 Reels/สัปดาห์</strong> + Story ทุกวัน (ลิงก์ Shopee)</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>ติดต่อ Nano Influencer 20 ราย</strong> — แบบเตรียมส่งสินค้าฟรี + ให้ Gen Code เอง</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>ตั้ง Voucher แรกในร้าน</strong> — ลด 20 บาท สำหรับลูกค้าใหม่ ดึง First Purchase</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p1">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 3 — Influencer Wave 1 + Live แรก</h3>
+          <span class="goal">เป้า: 10 Influencer โพสต์ / Live 1 ครั้ง / ยอดขาย 50 ชิ้นแรก</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>ส่งสินค้า 10 ชิ้นให้ Nano Influencer</strong> — แต่ละคน Gen Code ของตัวเอง คอม 15%</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 TikTok LIVE ครั้งแรก</strong> — 90 นาที 20:00-21:30 น. โปรราคาเปิดร้าน Flash Sale 99 บาท จำกัด 50 ชิ้น</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>เริ่ม TikTok Spark Ads</strong> — งบ 1,500 บาท Boost 2 คลิปที่ Organic ดีที่สุด</div></div>
+          <div class="week-task"><span class="tag badge fb">Facebook</span><div><strong>เริ่มยิง Facebook Ads</strong> — งบ 1,500 บาท ปลายทาง Shopee ตรง</div></div>
+          <div class="week-task"><span class="tag badge ig">Instagram</span><div><strong>Influencer ลง Story IG + ลิงก์ Shopee</strong> — Story Takeover รอบแรก 5 คน</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p1">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 4 — วิเคราะห์ + ขยาย Channel ที่ Work</h3>
+          <span class="goal">เป้า: ยอดสะสม 150 ชิ้น / Follower 500+ / Live ครั้งที่ 2</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge content">Content</span><div><strong>วิเคราะห์ Top 5 คลิป Week 1-3</strong> — ทำคลิปแนวเดียวกันเพิ่ม 10 ตัว</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE ครั้งที่ 2</strong> — เน้นรีวิวจาก Influencer + แสดงรีวิว Shopee จริง</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>Influencer Wave 2: เพิ่ม 10 ราย</strong> รวมเป็น 20 ราย Active</div></div>
+          <div class="week-task"><span class="tag badge fb">Facebook</span><div><strong>ปรับยิง Ads เฉพาะ Creative ที่ CPM ต่ำ</strong> — ตัด Creative ที่ไม่ทำเงิน</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:20px;font-weight:700;margin:32px 0 12px;color:var(--tt)">🔴 PHASE 2: สร้างแรงส่ง (สัปดาห์ 5-8)</h3>
+
+      <div class="week-card p2">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 5 — Scale Influencer + ขยาย Live</h3>
+          <span class="goal">เป้า: ยอดสะสม 350 ชิ้น / 2 Live ในสัปดาห์</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE 2 ครั้ง/สัปดาห์</strong> — วันอังคาร + พฤหัส 20:00 น.</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>Micro Influencer 1 คน (30K-100K)</strong> — งบ 5,000 บาท Boost ผลงานเป็น Spark Ads</div></div>
+          <div class="week-task"><span class="tag badge ig">Instagram</span><div><strong>IG Story Chain</strong> — Influencer 10 คนลง Story ต่อเนื่อง 5 วัน</div></div>
+          <div class="week-task"><span class="tag badge content">Content</span><div><strong>คลิปเปรียบเทียบ Dr.JAIDEE vs Colgate vs Curaprox</strong> — Visual ที่ Viral ได้ง่าย</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p2">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 6 — Boost ที่ Work + IG Reels</h3>
+          <span class="goal">เป้า: ยอดสะสม 550 ชิ้น / Follower 2,000+</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>TikTok Spark Ads Scale</strong> — เพิ่มงบเป็น 2,500 บาท Boost คลิปที่ View 10K+</div></div>
+          <div class="week-task"><span class="tag badge ig">Instagram</span><div><strong>IG Reels แคมเปญพิเศษ</strong> — ยิง Ads ปลายทาง Shopee ตรง งบ 2,000 บาท</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>เข้าร่วม Shopee 6.6 Sale</strong> — ตั้ง Flash Deal + ของแถม Shopee Coin</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE Special "6.6 Mid-Year"</strong> — 120 นาที โปรลด 30 บาท + แถม</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p2">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 7 — UGC + Affiliate ขยาย</h3>
+          <span class="goal">เป้า: ยอดสะสม 800 ชิ้น / UGC 30+ คลิป</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>แคมเปญ UGC: "ลุ้น 1 ปีแปรงฟันฟรี"</strong> — ใครรีวิวลง TikTok ลุ้นรางวัล</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>Influencer Wave 3: เพิ่ม 10 ราย</strong> รวม 30 ราย Active</div></div>
+          <div class="week-task"><span class="tag badge fb">Facebook</span><div><strong>Retargeting Ads</strong> — ยิงโฆษณาไปคนที่ดูคลิปแล้ว (Warm Audience)</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE 3 ครั้ง/สัปดาห์</strong> — เพิ่มความถี่ จันทร์ พุธ ศุกร์</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p2">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 8 — กึ่งทาง: Big Push</h3>
+          <span class="goal">เป้า: ยอดสะสม 1,050 ชิ้น (ผ่าน Break-even!)</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge content">Content</span><div><strong>Testimonial Video รวบรวมจากลูกค้าจริง</strong> — รีวิวจริงจาก Shopee</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE Marathon "ผ่าน Break-even Sale"</strong> — Live ยาว 3 ชั่วโมง โปรพิเศษ</div></div>
+          <div class="week-task"><span class="tag badge fb">Facebook</span><div><strong>FB Ads งบเพิ่ม 1.5x</strong> — สแกนหา Creative ตัวใหม่</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>Shopee Live ในแอป Shopee</strong> — Cross-stream ไปยังกลุ่ม Shopee Native</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:20px;font-weight:700;margin:32px 0 12px;color:var(--gold)">🟡 PHASE 3: ขยายผล + ปิดสต็อก (สัปดาห์ 9-12)</h3>
+
+      <div class="week-card p3">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 9 — Optimize เพื่อกำไรสูงสุด</h3>
+          <span class="goal">เป้า: ยอดสะสม 1,300 ชิ้น / Net Profit เริ่มเป็นบวก</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>A/B Test Creative ใหม่</strong> — เน้น Hook 2 วินาทีแรก เปรียบเทียบ 5 แบบ</div></div>
+          <div class="week-task"><span class="tag badge content">Content</span><div><strong>คลิปทำซ้ำ Top Performer</strong> — ทำคลิปสไตล์ที่ Work อีก 15 ตัว</div></div>
+          <div class="week-task"><span class="tag badge ig">Instagram</span><div><strong>IG Story Chain รอบ 2</strong> — Influencer 15 ราย ปักลิงก์ Shopee</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE 3 ครั้ง</strong> — เน้นกลุ่ม Repeat Buyer</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p3">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 10 — Coordinated Push</h3>
+          <span class="goal">เป้า: ยอดสะสม 1,550 ชิ้น</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>วันโจมตี All Platform</strong> — Influencer 25 ราย โพสต์พร้อมกันใน 1 วัน</div></div>
+          <div class="week-task"><span class="tag badge fb">Facebook</span><div><strong>FB Ads Final Boost</strong> — งบ 2,500 บาท ใน 7 วัน</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>Shopee Voucher: ส่งฟรีทั่วประเทศ</strong> — ลด Friction ปิด Sale</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE Coordinated Event</strong> — Influencer 3-5 คนมา Co-host</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p3">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 11 — Final Push: เร่งระบายสต็อก</h3>
+          <span class="goal">เป้า: ยอดสะสม 1,800 ชิ้น (เหลือสต็อก 200 ชิ้น)</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>คลิปขู่ "เหลือไม่ถึง 200 ชิ้น"</strong> — สร้าง FOMO + Urgency</div></div>
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE Daily 5 วันติด</strong> — Pin สินค้าตลอด + Voucher Code Exclusive</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>เข้าร่วม Shopee Mega Campaign</strong> — Flash Sale + Free Shipping</div></div>
+          <div class="week-task"><span class="tag badge ig">Instagram</span><div><strong>IG Story Last Call</strong> — Influencer ปักลิงก์ "เหลือน้อย" ทุกวัน</div></div>
+        </div>
+      </div>
+
+      <div class="week-card p3">
+        <div class="week-head">
+          <h3>สัปดาห์ที่ 12 — ปิดสต็อก + วางแผน Round 2</h3>
+          <span class="goal">เป้า: ขายครบ 2,000 ชิ้น + รวบรวมข้อมูล</span>
+        </div>
+        <div class="week-tasks">
+          <div class="week-task"><span class="tag badge tt">TikTok</span><div><strong>🔴 LIVE Grand Finale</strong> — ปิดท้ายสต็อก เปิด Pre-order รอบ 2</div></div>
+          <div class="week-task"><span class="tag badge content">Content</span><div><strong>Behind-the-Scenes ของแบรนด์</strong> — สร้างความผูกพันกับลูกค้า</div></div>
+          <div class="week-task"><span class="tag badge sh">Shopee</span><div><strong>รวบรวมรีวิว 5 ดาว + Testimonial</strong> สำหรับ Round 2</div></div>
+          <div class="week-task"><span class="tag badge setup">วางแผน</span><div><strong>วิเคราะห์ Data 90 วัน</strong> — เตรียม Pitch Watsons / Boots สำหรับ Retail</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== PLATFORMS ====== -->
+  <section id="platforms" class="hidden">
+    <div class="card">
+      <h2>📱 บทบาทของแต่ละ Platform</h2>
+      <p class="lead">Shopee = ปลายทางขายเสมอ / TikTok+Facebook+IG = ช่องทางนำลูกค้ามา Shopee</p>
+
+      <div class="platforms">
+        <div class="platform-card tt">
+          <h3>🎵 TikTok <span class="badge tt">ช่องทางหลัก 60%</span></h3>
+          <div class="role"><strong>บทบาท:</strong> สร้าง Awareness + ยอดขายหลัก / Affiliate Engine / Live Commerce</div>
+          <ul>
+            <li><strong>Affiliate Marketing:</strong> เปิดให้ Nano-Micro Influencer สมัครฟรี รับคอม 15% — แบรนด์ไม่ต้องจ่ายล่วงหน้า</li>
+            <li><strong>Self-Gen Code:</strong> สร้าง Affiliate Code ของเราเอง ปักทุกคลิป — ได้ค่าคอมกลับเป็นรายได้</li>
+            <li><strong>🔴 TikTok LIVE ปักตะกร้า:</strong> 2-3 ครั้ง/สัปดาห์ ครั้งละ 60-90 นาที — Conversion 5-15%</li>
+            <li><strong>Paid Ads (Spark Ads):</strong> Boost เฉพาะคลิปที่ Organic ดีแล้ว ไม่ Cold Ad</li>
+            <li><strong>Low Effort, High Quantity:</strong> โพสต์ 2-3 คลิป/วัน ไม่ต้องสวย เน้นปริมาณ — ให้อัลกอริทึมเลือกตัวชนะ</li>
+            <li><strong>Content Pillar:</strong> Demo นุ่ม (ASMR/Visual Test), เปรียบเทียบกับคู่แข่ง, Tutorial คนจัดฟัน</li>
+          </ul>
+        </div>
+
+        <div class="platform-card fb">
+          <h3>📘 Facebook <span class="badge fb">ช่องทางรอง 20%</span></h3>
+          <div class="role"><strong>บทบาท:</strong> ยิง Paid Ads ดึงคนเข้า Shopee + Re-engage กลุ่มอายุ 25-40</div>
+          <ul>
+            <li><strong>Facebook Ads ปักลิงก์ตะกร้า Shopee:</strong> ยิงโฆษณาตรง ลูกค้ากดถึงหน้าจ่ายเงิน Shopee ใน 1 คลิก</li>
+            <li><strong>Facebook Reels:</strong> รียูสคลิป TikTok ที่ดีที่สุด มาลง Reels — แทบไม่มีต้นทุนเพิ่ม</li>
+            <li><strong>Re-targeting:</strong> ยิง Ads ไปคนที่เคยดูคลิปแบรนด์ (Warm Audience CPA ต่ำกว่าครึ่ง)</li>
+            <li><strong>Page Posts:</strong> 1 โพสต์/วัน เน้น Educate กลุ่มผู้ใหญ่ที่ใช้ Facebook มากกว่า TikTok</li>
+            <li><strong>Audience Target:</strong> อายุ 28-45, สนใจ Oral Care, Dental, Health</li>
+          </ul>
+        </div>
+
+        <div class="platform-card ig">
+          <h3>📸 Instagram <span class="badge ig">ช่องทางสนับสนุน 15%</span></h3>
+          <div class="role"><strong>บทบาท:</strong> Influencer Marketing ผ่าน IG Story + Brand Visual</div>
+          <ul>
+            <li><strong>IG Story Takeover:</strong> Influencer ลง Story พร้อม Link Sticker ปักตะกร้า Shopee ตรง</li>
+            <li><strong>Story Chain:</strong> 5-10 Influencer ลง Story พร้อมกัน — สร้าง Social Proof ใน Feed</li>
+            <li><strong>IG Reels:</strong> รียูสคลิป TikTok ลง Reels เพิ่ม Reach</li>
+            <li><strong>Feed Posts:</strong> ภาพสวยมินิมอล สร้าง Brand Image เน้น Aesthetic</li>
+            <li><strong>Highlight ติด Pin:</strong> Reviews, Tutorial, Dentist Authority</li>
+          </ul>
+        </div>
+
+        <div class="platform-card sh">
+          <h3>🛒 Shopee <span class="badge sh">ปลายทางขายเดียว 100%</span></h3>
+          <div class="role"><strong>บทบาท:</strong> ตะกร้าเดียวที่ทุก Platform ปักลิงก์มา — รวมยอดขายไว้ที่นี่</div>
+          <ul>
+            <li><strong>Shopee Official Shop:</strong> Single SKU เดียว ราคา 119 บาท ลดความซับซ้อน</li>
+            <li><strong>Shopee Affiliate:</strong> เปิดคอมมิชชั่น 15% ให้ Affiliate Shopee ทำเงิน</li>
+            <li><strong>Shopee Ads:</strong> Keyword Ads สำหรับคน Search "แปรงสีฟัน" / "แปรงนุ่ม"</li>
+            <li><strong>Shopee Voucher:</strong> ลด 20 บาท ลูกค้าใหม่ + ส่งฟรี campaign</li>
+            <li><strong>Shopee Live:</strong> Live ในแอป Shopee เดือนละ 1-2 ครั้ง (Cross-stream)</li>
+            <li><strong>Reviews 5 ดาว:</strong> รวมรีวิวจริงเพื่อทำ Trust Signal สำหรับ Round 2</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== BUDGET ====== -->
+  <section id="budget" class="hidden">
+    <div class="card">
+      <h2>💰 งบประมาณ 50,000 บาท / 12 สัปดาห์</h2>
+      <p class="lead">เน้น Pay-per-Performance + Boost เฉพาะ Content ที่พิสูจน์แล้ว — ไม่เผางบกับ Cold Ad</p>
+
+      <div class="budget-bar">
+        <div class="budget-seg" style="flex:12000;background:var(--tt)">TikTok Ads<br>12K</div>
+        <div class="budget-seg" style="flex:10000;background:var(--fb)">FB+IG Ads<br>10K</div>
+        <div class="budget-seg" style="flex:8000;background:var(--ig)">Influencer Fee<br>8K</div>
+        <div class="budget-seg" style="flex:6000;background:var(--content)">Content<br>6K</div>
+        <div class="budget-seg" style="flex:5000;background:var(--sh)">Shopee<br>5K</div>
+        <div class="budget-seg" style="flex:5000;background:var(--setup)">Live+Seed<br>5K</div>
+        <div class="budget-seg" style="flex:4000;background:var(--muted)">สำรอง<br>4K</div>
+      </div>
+
+      <table class="budget-table">
+        <thead>
+          <tr>
+            <th>หมวด</th><th>รายการ</th><th>วัตถุประสงค์</th><th class="num">งบ (บาท)</th><th class="num">%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge tt">TikTok Ads</span></td>
+            <td>Spark Ads + In-Feed Ads</td>
+            <td>Boost คลิปที่ Organic ดี ปลายทาง Shopee</td>
+            <td class="num">12,000</td>
+            <td class="num">24%</td>
+          </tr>
+          <tr>
+            <td><span class="badge fb">FB+IG Ads</span></td>
+            <td>Facebook Ads + IG Reels Ads</td>
+            <td>ปักลิงก์ตะกร้า Shopee ตรง + Retargeting</td>
+            <td class="num">10,000</td>
+            <td class="num">20%</td>
+          </tr>
+          <tr>
+            <td><span class="badge ig">Influencer</span></td>
+            <td>Micro Influencer 2 คน + Bonus Top Performers</td>
+            <td>Reach + Trust Signal + Story Takeover</td>
+            <td class="num">8,000</td>
+            <td class="num">16%</td>
+          </tr>
+          <tr>
+            <td><span class="badge content">Content</span></td>
+            <td>ค่าผลิต Props/Light/Editing</td>
+            <td>Visual Test, Macro Shot, Comparison</td>
+            <td class="num">6,000</td>
+            <td class="num">12%</td>
+          </tr>
+          <tr>
+            <td><span class="badge sh">Shopee</span></td>
+            <td>Shopee Ads + Voucher Subsidy</td>
+            <td>Keyword Ads + ลดให้ลูกค้าใหม่</td>
+            <td class="num">5,000</td>
+            <td class="num">10%</td>
+          </tr>
+          <tr>
+            <td><span class="badge setup">Live + Seed</span></td>
+            <td>อุปกรณ์ Live + Product Seeding 30 ชิ้น</td>
+            <td>ส่งสินค้าฟรีให้ Nano Influencer 30 ราย</td>
+            <td class="num">5,000</td>
+            <td class="num">10%</td>
+          </tr>
+          <tr>
+            <td><span class="badge" style="background:#E2E8F0;color:#475569">สำรอง</span></td>
+            <td>Contingency</td>
+            <td>ค่าใช้จ่ายฉุกเฉิน / Boost พิเศษเมื่อมี Viral</td>
+            <td class="num">4,000</td>
+            <td class="num">8%</td>
+          </tr>
+          <tr class="total">
+            <td colspan="3"><strong>รวมงบการตลาด 12 สัปดาห์</strong></td>
+            <td class="num"><strong>50,000</strong></td>
+            <td class="num"><strong>100%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:18px;font-weight:700;margin-top:32px;margin-bottom:12px">💵 ประมาณการรายได้ vs ต้นทุน</h3>
+      <table class="budget-table">
+        <tbody>
+          <tr><td>รายได้รวม (2,000 ชิ้น × 119 บาท)</td><td class="num">+238,000 ฿</td></tr>
+          <tr><td>− ต้นทุนผลิตแปรง (2,000 × 27.50)</td><td class="num">−55,000 ฿</td></tr>
+          <tr><td>− บรรจุภัณฑ์ Poly Mailer (2,000 × 6)</td><td class="num">−12,000 ฿</td></tr>
+          <tr><td>− ค่าธรรมเนียม Shopee 11-13% เฉลี่ย</td><td class="num">−28,560 ฿</td></tr>
+          <tr><td>− ค่าขนส่ง (เฉลี่ย 25 บาท/order × 2,000)</td><td class="num">−50,000 ฿</td></tr>
+          <tr><td>− งบการตลาด</td><td class="num">−50,000 ฿</td></tr>
+          <tr class="total">
+            <td><strong>กำไรสุทธิ (Net Profit) ประมาณการ</strong></td>
+            <td class="num"><strong>+42,440 ฿ (17.8%)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:20px;padding:16px 20px;background:#D1FAE5;border-radius:12px;border-left:4px solid var(--content)">
+        <strong>📌 จุดคุ้มทุน (Break-even):</strong> ขายให้ได้ ~1,100 ชิ้น (55% ของสต็อก) — เกินจากนี้ทุกชิ้นเป็นกำไรล้วน คาดว่าทะลุประมาณกลางสัปดาห์ที่ 8
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DAILY ====== -->
+  <section id="daily" class="hidden">
+    <div class="card">
+      <h2>⏰ ตารางงานประจำวัน (Daily Routine)</h2>
+      <p class="lead">งานที่ต้องทำเป็น Routine ทุกวัน เพื่อให้แผน 12 สัปดาห์เดินเองได้</p>
+
+      <h3 style="font-size:18px;font-weight:700;margin:20px 0 12px">📅 วันธรรมดา (จันทร์ - ศุกร์)</h3>
+      <div class="daily-grid">
+        <div class="day-block">
+          <div class="time">🌅 08:00 - 10:00</div>
+          <h4>เช้า — ลงคลิป + ตอบ Comment</h4>
+          <ul>
+            <li>โพสต์คลิป TikTok ตัวที่ 1 ของวัน</li>
+            <li>โพสต์ IG Story 1-2 รูป</li>
+            <li>ตอบ Comment TikTok ทุกคลิป (ช่วย Algorithm)</li>
+            <li>เช็ค Shopee Order + แพ็คของส่ง</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="time">☀️ 12:00 - 13:00</div>
+          <h4>กลางวัน — Mid-day Boost</h4>
+          <ul>
+            <li>โพสต์คลิป TikTok ตัวที่ 2</li>
+            <li>โพสต์ Facebook 1 โพสต์</li>
+            <li>ตอบ Inbox / Shopee Chat</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="time">🌆 17:00 - 19:00</div>
+          <h4>เย็น — Peak Engagement</h4>
+          <ul>
+            <li>โพสต์คลิป TikTok ตัวที่ 3 (เวลาคนเล่นเยอะสุด)</li>
+            <li>โพสต์ IG Reels (ถ้ามี)</li>
+            <li>เช็คผลโฆษณา Facebook + ปรับงบ</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="time">🌙 20:00 - 21:30</div>
+          <h4>หัวค่ำ — Engagement สูงสุด</h4>
+          <ul>
+            <li><strong>🔴 TikTok LIVE</strong> (สัปดาห์ละ 2-3 ครั้ง)</li>
+            <li>ตอบ Comment / DM ทุกช่อง</li>
+            <li>ส่งบรีฟให้ Influencer สำหรับวันต่อไป</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:18px;font-weight:700;margin:32px 0 12px">📆 วันเสาร์ — Strategy Day</h3>
+      <div class="daily-grid">
+        <div class="day-block">
+          <div class="time">🌅 ช่วงเช้า</div>
+          <h4>ผลิต Content รวด</h4>
+          <ul>
+            <li>ถ่ายคลิป Batch 10-15 ตัว สำหรับสัปดาห์หน้า</li>
+            <li>ตัดต่อ + ใส่ Subtitle</li>
+            <li>เตรียม Caption + Hashtag</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="time">☀️ ช่วงกลางวัน</div>
+          <h4>ติดต่อ Influencer</h4>
+          <ul>
+            <li>หา Nano Influencer ใหม่ 5 ราย</li>
+            <li>ส่ง Brief + รหัส Affiliate</li>
+            <li>ติดตามผลงาน Influencer สัปดาห์ที่ผ่านมา</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="time">🌆 ช่วงเย็น</div>
+          <h4>วิเคราะห์ตัวเลข</h4>
+          <ul>
+            <li>เช็ค Analytics TikTok / FB / IG</li>
+            <li>หา Top 3 คลิปของสัปดาห์</li>
+            <li>วางแผนคลิปเลียนแบบ Top Performer</li>
+          </ul>
+        </div>
+        <div class="day-block">
+          <div class="time">🌙 ช่วงหัวค่ำ</div>
+          <h4>🔴 LIVE สุดสัปดาห์</h4>
+          <ul>
+            <li>Live เสาร์ 20:00-22:00 น. (เวลาทอง)</li>
+            <li>โปรพิเศษเฉพาะ Weekend</li>
+            <li>Co-host กับ Influencer (ถ้ามี)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:18px;font-weight:700;margin:32px 0 12px">📊 วันอาทิตย์ — รีวิวสัปดาห์</h3>
+      <div style="background:var(--bg);padding:20px;border-radius:12px;font-size:14px;line-height:1.8">
+        <strong>เช้า:</strong> สรุปยอดขาย / ตัวเลข Reach / Engagement / ROAS ของสัปดาห์<br>
+        <strong>กลางวัน:</strong> วางแผน Content สัปดาห์หน้า / กำหนด KPI<br>
+        <strong>เย็น:</strong> ส่ง Brief ใหม่ให้ทีม / เตรียม Goal Monday Morning
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== KPI ====== -->
+  <section id="kpi" class="hidden">
+    <div class="card">
+      <h2>🎯 ตัวชี้วัดความสำเร็จ (KPI)</h2>
+      <p class="lead">ตัวเลขที่ต้องเช็คทุกสัปดาห์ + Milestone ที่ต้องผ่าน</p>
+
+      <h3 style="font-size:18px;font-weight:700;margin:20px 0 12px">📈 KPI ยอดขาย</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">30 วัน (เดือน 1)</div><div class="num">150 ชิ้น</div><div class="note">~17,850 ฿</div></div>
+        <div class="kpi-card"><div class="label">60 วัน (เดือน 2)</div><div class="num">1,050 ชิ้น</div><div class="note">ทะลุ Break-even!</div></div>
+        <div class="kpi-card"><div class="label">90 วัน (เดือน 3)</div><div class="num">2,000 ชิ้น</div><div class="note">~238,000 ฿</div></div>
+        <div class="kpi-card"><div class="label">Net Profit</div><div class="num">42,440 ฿</div><div class="note">Margin 17.8%</div></div>
+      </div>
+
+      <h3 style="font-size:18px;font-weight:700;margin:32px 0 12px">📱 KPI Social Media</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">TikTok Followers</div><div class="num">15,000+</div><div class="note">ภายใน 90 วัน</div></div>
+        <div class="kpi-card"><div class="label">Video Views เฉลี่ย</div><div class="num">20K-50K</div><div class="note">ต่อคลิป (เดือน 3)</div></div>
+        <div class="kpi-card"><div class="label">Viral Videos</div><div class="num">3-6 คลิป</div><div class="note">100K+ Views</div></div>
+        <div class="kpi-card"><div class="label">Active Influencer</div><div class="num">30 คน</div><div class="note">ส่วนใหญ่ Nano</div></div>
+      </div>
+
+      <h3 style="font-size:18px;font-weight:700;margin:32px 0 12px">💰 KPI ประสิทธิภาพการตลาด</h3>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="label">Cost per Acquisition</div><div class="num">&lt; 25 ฿</div><div class="note">ต่อ Order</div></div>
+        <div class="kpi-card"><div class="label">ROAS รวม</div><div class="num">&gt; 4x</div><div class="note">Return on Ad Spend</div></div>
+        <div class="kpi-card"><div class="label">Affiliate Ratio</div><div class="num">25-30%</div><div class="note">ของยอดขายรวม</div></div>
+        <div class="kpi-card"><div class="label">Marketing Spend</div><div class="num">&lt; 21%</div><div class="note">ของรายได้</div></div>
+      </div>
+
+      <div style="margin-top:32px;padding:20px;background:#FEF3C7;border-radius:12px;border-left:4px solid var(--gold)">
+        <strong>🚦 Red Flag ที่ต้องระวัง:</strong>
+        <ul style="margin:8px 0 0 20px;font-size:14px;line-height:1.8">
+          <li>ยอดสะสมไม่ถึง 300 ชิ้นภายในสัปดาห์ที่ 4 → ต้องเพิ่มความถี่ Live และเปลี่ยน Creative</li>
+          <li>CPA สูงเกิน 40 บาท → หยุดยิง Ads ทันที กลับไป Boost Organic ที่ดีก่อน</li>
+          <li>Affiliate ไม่ขายเดือนแรก → เพิ่มคอมเป็น 20% หรือเปลี่ยนกลุ่ม Influencer</li>
+          <li>Engagement Rate ต่ำกว่า 3% → คอนเทนต์ไม่โดน ต้องปรับ Hook + Music</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dr. JAIDEE Premium Toothbrush × numplan Agency<br>
+    แผนการตลาดปรับใหม่ 12 สัปดาห์ • งบ 50,000 บาท • พฤษภาคม 2569
+  </footer>
+
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ===== Tab Navigation =====
+const navBtns = document.querySelectorAll('.nav button');
+const sections = document.querySelectorAll('section');
+navBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const target = btn.dataset.tab;
+    sections.forEach(s => {
+      s.classList.toggle('hidden', s.id !== target);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// ===== Gantt Chart Data =====
+const tasks = [
+  {label:'🏗️ เปิด Account ทุก Platform', cat:'setup', start:1, end:1, desc:'เปิด TikTok, Facebook, Instagram, Shopee Official Account + ใส่โลโก้ + ลิงก์ Bio + Cover ครบ'},
+  {label:'🛒 ตั้งค่า Shopee Shop + Listing', cat:'setup', start:1, end:2, desc:'อัพรูปสินค้า 8 รูป + วิดีโอ + รายละเอียดครบ + เปิด Shopee Affiliate 15%'},
+  {label:'🎬 ผลิต Content (Low Effort)', cat:'content', start:1, end:12, desc:'ถ่ายคลิป 2-3 ตัว/วัน ตลอดแผน — ไม่ต้องสวย เน้นปริมาณ ให้อัลกอริทึมเลือก'},
+  {label:'🎵 TikTok โพสต์รายวัน', cat:'tt', start:2, end:12, desc:'โพสต์ 2-3 คลิป/วัน ปักลิงก์ Shopee ทุกคลิป ใช้ Self-Gen Affiliate Code'},
+  {label:'🎵 TikTok Affiliate Influencer', cat:'tt', start:3, end:12, desc:'Nano/Micro Influencer สมัครฟรี Gen Code เอง คอม 15% — Pay-per-Performance'},
+  {label:'🔴 TikTok LIVE ปักตะกร้า', cat:'tt', start:3, end:12, desc:'Live 2-3 ครั้ง/สัปดาห์ ครั้งละ 60-90 นาที 20:00-21:30 น. Conversion 5-15%'},
+  {label:'💸 TikTok Paid Ads (Spark)', cat:'tt', start:3, end:12, desc:'Boost เฉพาะคลิปที่ Organic 5K+ Views แล้ว ไม่ Cold Ad'},
+  {label:'📘 Facebook โพสต์ + Reels', cat:'fb', start:2, end:12, desc:'1 โพสต์/วัน + 2 Reels/สัปดาห์ ปักลิงก์ Shopee'},
+  {label:'💸 Facebook Ads ปักตะกร้า', cat:'fb', start:3, end:12, desc:'ยิงโฆษณาตรงไป Shopee ปลายทาง 1 คลิกถึงหน้าจ่ายเงิน'},
+  {label:'📸 Instagram Reels + Story', cat:'ig', start:2, end:12, desc:'Reels รียูสคลิป TikTok + Story ทุกวัน Link Sticker → Shopee'},
+  {label:'📸 IG Story Influencer Takeover', cat:'ig', start:3, end:12, desc:'Influencer ลง Story ปักลิงก์ Shopee ตรง — Story Chain 5-15 คนพร้อมกัน'},
+  {label:'🛒 Shopee Ads + Voucher', cat:'sh', start:3, end:12, desc:'Keyword Ads + Voucher ลด 20 บาท สำหรับลูกค้าใหม่ + ส่งฟรี'},
+  {label:'⭐ Event ใหญ่: Live Mid-Year', cat:'event', start:6, end:6, desc:'TikTok LIVE Special 6.6 — โปรลด 30 บาท + แถม Live 120 นาที'},
+  {label:'⭐ Event ใหญ่: ทะลุ Break-even', cat:'event', start:8, end:8, desc:'Marathon Live 3 ชั่วโมง — ฉลองยอด 1,000+ ชิ้น โปรพิเศษ'},
+  {label:'⭐ Event ใหญ่: Coordinated Push', cat:'event', start:10, end:10, desc:'Influencer 25 ราย โพสต์พร้อมกัน + Co-host Live'},
+  {label:'⭐ Event ใหญ่: Grand Finale', cat:'event', start:12, end:12, desc:'Live ปิดสต็อก + เปิด Pre-order รอบ 2'},
+];
+
+const gantt = document.getElementById('gantt-grid');
+const tooltip = document.getElementById('tooltip');
+
+// Add week headers
+for (let w = 1; w <= 12; w++) {
+  const head = document.createElement('div');
+  head.className = 'head';
+  head.textContent = `W${w}`;
+  gantt.appendChild(head);
+}
+
+// Add tasks
+tasks.forEach(task => {
+  // Label
+  const label = document.createElement('div');
+  label.className = 'row-label';
+  label.textContent = task.label;
+  gantt.appendChild(label);
+
+  // Cells
+  for (let w = 1; w <= 12; w++) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    if (w >= task.start && w <= task.end) {
+      const bar = document.createElement('div');
+      bar.className = `bar ${task.cat}`;
+      if (w === task.start && task.end - task.start >= 2) {
+        bar.textContent = task.label.replace(/^[^\s]+\s/, '').slice(0, 12);
+      } else if (task.start === task.end) {
+        bar.textContent = '●';
+      }
+      cell.appendChild(bar);
+
+      cell.addEventListener('mouseenter', (e) => {
+        tooltip.innerHTML = `<strong>${task.label}</strong>สัปดาห์ ${task.start}${task.end !== task.start ? '-' + task.end : ''}<br>${task.desc}`;
+        tooltip.classList.add('show');
+      });
+      cell.addEventListener('mousemove', (e) => {
+        tooltip.style.left = (e.clientX + 14) + 'px';
+        tooltip.style.top = (e.clientY + 14) + 'px';
+      });
+      cell.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+    }
+    gantt.appendChild(cell);
+  }
+});
+</script>
+</body>
+</html>
